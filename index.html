@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A student task manager to organize assignments and deadlines.">
+  <title>StudyFlow | Student Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">S</span><span>studyflow</span></a>
+    <p class="nav-label">WORKSPACE</p>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-filter="all"><span>▦</span> All tasks <span class="nav-count" id="allCount">0</span></button>
+      <button class="nav-link" data-filter="active"><span>◷</span> In progress</button>
+      <button class="nav-link" data-filter="completed"><span>✓</span> Completed</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="tip-card"><span class="tip-icon">✦</span><strong>Small steps add up.</strong><p>Stay consistent and make progress every day.</p></div>
+      <div class="profile"><div class="avatar">S</div><div><strong>Student</strong><small>My workspace</small></div></div>
+    </div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> My tasks</div><div class="today-label" id="todayLabel"></div></header>
+    <section class="welcome">
+      <div><p class="eyebrow">YOUR PERSONAL STUDY SPACE</p><h1>Good work starts<br>with a <span>clear plan.</span></h1><p class="welcome-copy">Organize your assignments, track deadlines and celebrate every little win.</p></div>
+      <div class="welcome-art" aria-hidden="true"><div class="art-circle">✦</div><div class="art-note">one task<br>at a time</div></div>
+    </section>
+    <section class="stats-grid" aria-label="Task summary">
+      <article class="stat-card"><div class="stat-top"><span>Total tasks</span><span class="stat-icon purple">▦</span></div><strong id="totalStat">0</strong><small>In your workspace</small></article>
+      <article class="stat-card"><div class="stat-top"><span>In progress</span><span class="stat-icon orange">◷</span></div><strong id="activeStat">0</strong><small>Keep moving forward</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Completed</span><span class="stat-icon green">✓</span></div><strong id="completedStat">0</strong><small>Look how far you've come</small></article>
+    </section>
+    <section class="tasks-section">
+      <div class="section-heading"><div><p class="eyebrow">STAY ON TRACK</p><h2>My tasks</h2></div><button class="primary-btn" id="openFormBtn">＋ Add a task</button></div>
+      <div class="toolbar"><div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search your tasks..." aria-label="Search tasks"></div><select id="subjectFilter" aria-label="Filter by subject"><option value="all">All subjects</option><option>Programming</option><option>Mathematics</option><option>Statistics</option><option>Other</option></select></div>
+      <div class="task-list" id="taskList" aria-live="polite"></div>
+      <p class="footer-note">Made for focused learning <span>✦</span></p>
+    </section>
+  </main>
+</div>
+<dialog id="taskDialog">
+  <form id="taskForm" method="dialog">
+    <div class="dialog-heading"><div><p class="eyebrow">MAKE A PLAN</p><h2 id="dialogTitle">Add a task</h2></div><button type="button" class="close-btn" id="closeDialog" aria-label="Close">×</button></div>
+    <label for="taskTitle">Task name</label><input id="taskTitle" name="title" maxlength="90" placeholder="e.g. Complete JavaScript assignment" required>
+    <div class="form-row"><div><label for="taskSubject">Subject</label><select id="taskSubject" name="subject"><option>Programming</option><option>Mathematics</option><option>Statistics</option><option>Other</option></select></div><div><label for="taskDue">Due date</label><input id="taskDue" name="due" type="date" required></div></div>
+    <label for="taskDescription">Description <span class="optional">(optional)</span></label><textarea id="taskDescription" name="description" rows="3" maxlength="240" placeholder="Add a few details..."></textarea>
+    <div class="dialog-actions"><button type="button" class="secondary-btn" id="cancelDialog">Cancel</button><button class="primary-btn" type="submit">Save task</button></div>
+  </form>
+</dialog>
+<script src="script.js"></script>
+</body></html>
